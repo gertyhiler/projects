@@ -19,7 +19,7 @@ import time
 
 from projects_ui import ensure_fzf, settings as ui_settings, rows as ui_rows, fzf_options
 
-VERSION = '0.3.1'
+VERSION = '0.3.2'
 SKIP = {'.git', 'node_modules', '.venv', 'venv', 'vendor', 'dist', 'build', '__pycache__', '.cache'}
 
 

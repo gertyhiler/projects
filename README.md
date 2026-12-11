@@ -11,6 +11,22 @@ laptop  · website › fix-checkout
 
 ## Install
 
+### macOS with Homebrew
+
+```sh
+brew tap gertyhiler/tap
+brew trust --formula gertyhiler/tap/projects  # If your Homebrew requires explicit trust
+brew install gertyhiler/tap/projects
+p --version
+```
+
+For a new configuration, copy `$(brew --prefix gertyhiler/tap/projects)/share/projects/config.example.json`
+to `~/.config/projects/config.json` and edit it. Existing configuration and history
+are used as-is. Update with `brew update` followed by
+`brew upgrade gertyhiler/tap/projects`.
+
+### Manual install on macOS or Linux
+
 Requires macOS or Linux, Python 3.9+, Git 2.36+, and fzf 0.67.0+ for interactive selection.
 SSH is required for remote machines; Herdr 0.8.2+ is optional.
 
@@ -25,6 +41,8 @@ Ensure `~/.local/bin` is on PATH. Edit the configuration: give each machine a
 stable unique `host` name, set its discovery `roots`, and remove unused remotes.
 Install and configure projects on each remote too. A remote's `name` must equal
 that machine's configured `host`; `ssh` is an alias from your existing SSH config.
+If a remote Mac uses Homebrew, set its `command` to the absolute path of its
+Homebrew `p` executable, for example `/opt/homebrew/bin/p`.
 No SSH credentials are stored by projects.
 
 ## Usage
@@ -122,7 +140,7 @@ When paths are hidden, otherwise identical contexts show a unique path suffix.
 UI changes do not invalidate the catalog cache.
 
 Missing or older fzf produces installation instructions before discovery starts.
-`--list`, `--json` and `--refresh` work without fzf. Projects does not install it.
+`--list`, `--json` and `--refresh` work without fzf. The Homebrew formula installs fzf as a dependency.
 
 ## Shell functions
 
